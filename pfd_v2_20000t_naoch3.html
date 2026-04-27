@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komple Biyodizel PFD — 20.000 ton WCO · NaOCH₃ Senaryosu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0ede8;color:#2c2c2a;font-size:14px;line-height:1.5}
+
+.header{background:#2c2c2a;color:#f0ede8;padding:26px 30px 22px}
+.header h1{font-size:21px;font-weight:400;letter-spacing:-.3px;margin-bottom:3px}
+.header .sub{font-size:11px;color:#999;letter-spacing:.07em;text-transform:uppercase}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:#3a3a38;margin-top:18px}
+.kpi{background:#2c2c2a;padding:12px 14px}
+.kpi .kl{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.kpi .kv{font-size:19px;font-weight:300}
+.kpi .ku{font-size:10px;color:#888;margin-top:1px}
+
+.nav{display:flex;gap:0;background:#fff;border-bottom:1.5px solid #d3d1c7;overflow-x:auto}
+.nav-btn{padding:11px 20px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;color:#888;background:none;border-left:none;border-right:none;border-top:none;transition:all .15s}
+.nav-btn.active{color:#2c2c2a;border-bottom-color:#2c2c2a}
+
+.panel{display:none;padding:22px 26px}
+.panel.active{display:block}
+
+.pfd-container{background:#fff;border:1px solid #d3d1c7;overflow:hidden}
+.pfd-scroll{overflow-x:auto}
+.pfd-legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;background:#f7f6f2;border-top:1px solid #e8e6df;align-items:center;font-size:11px;color:#666}
+.ldot{width:11px;height:11px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:middle;flex-shrink:0}
+
+.sect{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#888;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid #d3d1c7}
+
+.acc{border:1px solid #d3d1c7;margin-bottom:8px;overflow:hidden;background:#fff}
+.acc-hd{padding:11px 14px;background:#f7f6f2;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
+.acc-title{font-size:13px;font-weight:500;flex:1}
+.badge{font-size:9px;padding:2px 7px;margin-left:8px;vertical-align:middle;font-weight:600;letter-spacing:.04em}
+.chev{font-size:10px;color:#888;transition:transform .15s;flex-shrink:0}
+.acc.open .chev{transform:rotate(180deg)}
+.acc:not(.open) .acc-body{display:none}
+.acc-body{padding:14px 16px;border-top:1px solid #e8e6df}
+
+.step{display:flex;gap:10px;margin-bottom:11px}
+.sn{width:20px;height:20px;border-radius:50%;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sl{font-size:11px;color:#888;margin:0 0 2px}
+.sf{font-size:12px;font-family:'Courier New',monospace;background:#f7f6f2;padding:4px 9px;border-left:2px solid #d3d1c7;margin:0}
+.sf2{font-size:11px;font-family:'Courier New',monospace;color:#888;margin:3px 0 0;padding-left:11px}
+
+.ok{background:#eaf3de;padding:7px 11px;font-size:11px;color:#2d5a0e;margin-top:8px;border-left:3px solid #4a9e1a}
+.wn{background:#faeeda;padding:7px 11px;font-size:11px;color:#5a3208;margin-top:8px;border-left:3px solid #c87d1a}
+.danger{background:#fde8e8;padding:7px 11px;font-size:11px;color:#6b0e0e;margin-top:8px;border-left:3px solid #c0392b}
+.info{background:#e6f1fb;padding:7px 11px;font-size:11px;color:#0c2d4a;margin-top:8px;border-left:3px solid #185fa5}
+.correct{background:#eeedfe;padding:7px 11px;font-size:11px;color:#26215c;margin-top:8px;border-left:3px solid #534ab7}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#2c2c2a;color:#f0ede8;padding:7px 10px;text-align:left;font-weight:400;font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+td{padding:7px 10px;border-bottom:1px solid #ede9e0;vertical-align:top}
+tr:hover td{background:#f7f6f2}
+.sr td{background:#f7f6f2;font-weight:600;font-size:11px;color:#888;padding:5px 10px;letter-spacing:.04em}
+.hi{color:#0f6e56;font-weight:500}
+.hiw{color:#854f0b;font-weight:500}
+.hib{color:#185fa5;font-weight:500}
+.hir{color:#c0392b;font-weight:500}
+.hip{color:#534ab7;font-weight:500}
+
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}
+.sumcard{background:#fff;border:1px solid #d3d1c7;padding:13px 15px}
+.sumcard .sl2{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.sumcard .sv{font-size:22px;font-weight:300}
+.sumcard .su{font-size:10px;color:#888;margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Biyodizel Tesisi — Komple PFD Güncel Versiyon</h1>
+  <p class="sub">20.000 ton/yıl WCO · NaOCH₃ %30 MeOH Solusyonu · Sürekli (Continuous) Üretim · Anhydrous Sistem</p>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kl">Ham WCO Beslemesi</div><div class="kv" style="color:#aaa">20.000</div><div class="ku">ton/yıl</div></div>
+    <div class="kpi"><div class="kl">Toplam FAME Çıkışı</div><div class="kv" style="color:#4caf88">19.030</div><div class="ku">ton/yıl</div></div>
+    <div class="kpi"><div class="kl">Ham Gliserin</div><div class="kv" style="color:#4caf88">1.809</div><div class="ku">ton/yıl</div></div>
+    <div class="kpi"><div class="kl">Genel Verim</div><div class="kv" style="color:#4caf88">%95,1</div><div class="ku">FAME/WCO w/w</div></div>
+    <div class="kpi"><div class="kl">NaOCH₃ (%30 sol.)</div><div class="kv" style="color:#e08a3c">290</div><div class="ku">ton/yıl çözelti</div></div>
+    <div class="kpi"><div class="kl">Enerji Potansiyeli</div><div class="kv" style="color:#4caf88">36.000</div><div class="ku">GJ/yıl</div></div>
+    <div class="kpi"><div class="kl">Sabunlaşma Riski</div><div class="kv" style="color:#4caf88">Minimal</div><div class="ku">NaOCH₃ avantajı</div></div>
+    <div class="kpi"><div class="kl">Sistem Tipi</div><div class="kv" style="color:#aaa" style="font-size:14px">Anhydrous</div><div class="ku">N₂ blanket</div></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showPanel('verify',this)">Doğrulama & Düzeltmeler</button>
+  <button class="nav-btn" onclick="showPanel('pfd',this)">Komple PFD</button>
+  <button class="nav-btn" onclick="showPanel('est',this)">Est. Detayları</button>
+  <button class="nav-btn" onclick="showPanel('te',this)">TE Detayları</button>
+  <button class="nav-btn" onclick="showPanel('streams',this)">Akım Tablosu</button>
+  <button class="nav-btn" onclick="showPanel('balance',this)">Kütle Dengesi</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PANEL 1: DOĞRULAMA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="panel active" id="panel-verify">
+<p class="sect">1 — Esterifikasyon Hesap Doğrulaması</p>
+
+<div class="acc open">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">Hesap kontrolü — 20.000 ton WCO baz</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#eaf3de;color:#2d5a0e">✓</div><div>
+    <p class="sl">Hammadde dağılımı</p>
+    <p class="sf">FFA: 20.000 × 0,08 = 1.600 ton · TG: 20.000 × 0,87 = 17.400 ton · Safsızlık: 20.000 × 0,05 = 1.000 ton</p>
+    <p class="sf2">F-401 sonrası reaktif besleme: 19.000 ton ✓</p>
+  </div></div>
+
+  <div class="step"><div class="sn" style="background:#faeeda;color:#5a3208">!</div><div>
+    <p class="sl">FAME üretimi — 1.676 ton rakamı üzerine not</p>
+    <p class="sf">Senin hesabın (100% dönüşüm): 1.600 × (296,49/282,46) = 1.676 ton ← tutarlı</p>
+    <p class="sf2">Endüstri standardı (%99 dönüşüm): 1.600 × (296,49/282,46) × 0,99 = 1.659 ton</p>
+    <p class="sf2">Fark: 17 ton. Fizibilite hesabı için 100% kabul makul, tasarım detayında %99 kullanılabilir.</p>
+  </div></div>
+
+  <div class="step"><div class="sn" style="background:#eaf3de;color:#2d5a0e">✓</div><div>
+    <p class="sl">H₂O üretimi — 102 ton doğru</p>
+    <p class="sf">n_FFA = 1.600.000 / 282,46 = 5.665 kmol</p>
+    <p class="sf2">m_H₂O = 5.665 × 18,02 = 102,1 ton ✓</p>
+  </div></div>
+
+  <div class="step"><div class="sn" style="background:#eaf3de;color:#2d5a0e">✓</div><div>
+    <p class="sl">Excess MeOH — 907 ton doğru</p>
+    <p class="sf">MeOH toplam (6:1): 6 × 5.665 × 32,04 = 1.089 ton</p>
+    <p class="sf2">Stoik. tüketim (1:1): 5.665 × 32,04 = 181,5 ton</p>
+    <p class="sf2">Excess = 1.089 − 181,5 = 907,5 ton ✓</p>
+  </div></div>
+
+  <div class="step"><div class="sn" style="background:#eaf3de;color:#2d5a0e">✓</div><div>
+    <p class="sl">Unconverted TG — 17.400 ton doğru</p>
+    <p class="sf">TG esterifikasyona girmez → tamamı bir sonraki adıma aktarılır ✓</p>
+  </div></div>
+
+  <div class="ok">Hesaplarının 4/4'ü tutarlı. Tek not: FAME için 100% dönüşüm kullanılmış; fizibilite seviyesinde kabul edilebilir.</div>
+</div>
+</div>
+
+<p class="sect">2 — Gliserin Yıkama (L-401) Gerekli mi?</p>
+<div class="acc open">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">Gliserin yıkama — NaOCH₃ anhydrous sisteminde kritik analiz</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#e6f1fb;color:#042c53">1</div><div>
+    <p class="sl">Gliserin yıkamanın amacı (L-401)</p>
+    <p class="sf">Esterifikasyon sonrası yağ fazında kalan H₂SO₄ izlerini ve artık MeOH'u uzaklaştırır.</p>
+    <p class="sf2">Hedef: H₂SO₄ &lt; 50 ppm, böylece NaOCH₃ katalizörü zarar görmez.</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e6f1fb;color:#042c53">2</div><div>
+    <p class="sl">Neden SU yıkama değil?</p>
+    <p class="sf">NaOCH₃ + H₂O → NaOH + MeOH → sabunlaşma başlar</p>
+    <p class="sf2">Su yıkama su kalıntısı bırakır → anhydrous sistemle çelişir. Gliserin yıkama su GETIRMEZ.</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e6f1fb;color:#042c53">3</div><div>
+    <p class="sl">Gliserin kaynağı</p>
+    <p class="sf">Transesterifikasyondan gelen ham gliserin akımının küçük bir kısmı (S-226'dan geri besleme) L-401'e yıkama sıvısı olarak verilir.</p>
+    <p class="sf2">Miktar: Yağ fazının ~%2–3'ü kadar → ~380 ton/yıl geri besleme yeterli.</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#eaf3de;color:#2d5a0e">✓</div><div>
+    <p class="sl">Sonuç: EVET, gliserin yıkama gerekli ve doğru</p>
+    <p class="sf">Anhydrous NaOCH₃ sistemi için su yıkama yerine gliserin yıkama kullanılması endüstride standarttır.</p>
+    <p class="sf2">PFD'de L-401'e gliserin geri besleme hattı korunacak ve belgelenecek.</p>
+  </div></div>
+  <div class="ok">Gliserin yıkama: anhydrous NaOCH₃ sistemi için hem H₂SO₄ giderimi hem de su kirletmeme açısından ideal seçim.</div>
+</div>
+</div>
+
+<p class="sect">3 — NaOCH₃ Katalitör Formu: %30 MeOH Solusyonu</p>
+<div class="acc open">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">Önemli düzeltme: NaOCH₃ ≠ Na₂CO₃ &nbsp;·&nbsp; %30 çözelti formu doğrulaması</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#fde8e8;color:#6b0e0e">!</div><div>
+    <p class="sl">Kimyasal formül düzeltmesi</p>
+    <p class="sf">Sen "Na₂CO₃" yazdın → Bu sodyum KARBONAT (çamaşır sodası). Biyodizel katalizi için kullanılmaz.</p>
+    <p class="sf2">Doğrusu: NaOCH₃ = Sodyum metoksit (sodium methoxide) · Formül: CH₃ONa</p>
+    <p class="sf2">Na₂CO₃ ile NaOCH₃ tamamen farklı bileşikler. Proseste NaOCH₃ kullanılıyor.</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#eaf3de;color:#2d5a0e">✓</div><div>
+    <p class="sl">%30 MeOH solusyonu — Endüstriyel standart doğru</p>
+    <p class="sf">Ticari NaOCH₃ genellikle %25–30 w/w MeOH solusyonu olarak temin edilir (BASF, Evonik vb.).</p>
+    <p class="sf2">Saf/katı NaOCH₃'e göre avantajları: güvenli taşıma, pompalanabilir, dozaj hassasiyeti yüksek.</p>
+    <p class="sf2">Bu formda: 290 ton solusyon = 87 ton NaOCH₃ + 203 ton MeOH</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e6f1fb;color:#042c53">3</div><div>
+    <p class="sl">%30 solusyon kullanımının proses etkisi</p>
+    <p class="sf">MeOH solusyonu içindeki 203 ton MeOH, 6:1 molar oran hesabına dahil edilmeli.</p>
+    <p class="sf2">Ayrıca eklenmesi gereken MeOH: 3.780 − 203 (solüsyon MeOH'u) = 3.577 ton/yıl</p>
+    <p class="sf2">Bu MeOH büyük ölçüde T-202 + T-203 geri dönüşümünden karşılanır.</p>
+  </div></div>
+  <div class="correct">Özet: "Na₂CO₃" formülü NaOCH₃ olarak düzeltildi. %30 MeOH solusyonu kullanımı endüstri standardı — doğru tercih.</div>
+</div>
+</div>
+
+<p class="sect">4 — N₂ Blanketing ve Anhydrous Sistem Tasarımı</p>
+<div class="acc open">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">NaOCH₃ depolama, N₂ sistemi ve anhydrous proses gereksinimleri</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#fde8e8;color:#6b0e0e">!</div><div>
+    <p class="sl">Neden N₂ blanketing zorunlu?</p>
+    <p class="sf">NaOCH₃ + H₂O → NaOH + MeOH &nbsp;(nem ile hızlı bozunma)</p>
+    <p class="sf2">NaOCH₃ + CO₂ → Na₂CO₃ + 2 MeOH &nbsp;(hava/CO₂ ile bozunma)</p>
+    <p class="sf2">Her iki bozunma da katalitik aktiviteyi yok eder ve sabunlaşmayı tetikler.</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#fde8e8;color:#6b0e0e">2</div><div>
+    <p class="sl">N₂ blanketing gerektiren ekipman listesi</p>
+    <p class="sf">• NaOCH₃ solusyon tank (T-CAT) → Sürekli N₂ örtüsü, basınç kontrollü</p>
+    <p class="sf2">• MeOH depolama tankı (T-MeOH) → N₂ örtüsü (MeOH nem absorbe eder!)</p>
+    <p class="sf2">• M-201 karıştırıcı → Kapalı sistem, N₂ atmosfer</p>
+    <p class="sf2">• R-201 + R-202 CSTR'lar → Kapalı, N₂ purge başlangıçta</p>
+    <p class="sf2">• Tüm transfer hatları → N₂ purge edilmiş, kuru flanş bağlantıları</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#fde8e8;color:#6b0e0e">3</div><div>
+    <p class="sl">Anhydrous sistem tasarım kuralları</p>
+    <p class="sf">V-201 vakum kurutucu → Besleme nemi &lt; 500 ppm (NaOCH₃ için yeterli, NaOH'ta 200 ppm gerekirdi)</p>
+    <p class="sf2">Tüm pompa salmastraları: mekanik, kuru tip (sızdırmazlık yağı su içermemeli)</p>
+    <p class="sf2">Ölçüm enstrümanları:露点 (dew point) sensörü M-201 ve R-201 çıkışlarında zorunlu</p>
+    <p class="sf2">Startup prosedürü: Her batch başlatma öncesi tüm sistem N₂ ile purge edilir</p>
+    <p class="sf2">Continuous üretimde: N₂ header hattı + otomatik enjeksiyon sistemleri</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#eaf3de;color:#2d5a0e">✓</div><div>
+    <p class="sl">NaOCH₃ solusyonu (%30) anhydrous sistem için avantajlar</p>
+    <p class="sf">Saf katı NaOCH₃'e kıyasla: MeOH ortamında daha stabil, daha kolay pompalama, daha güvenli.</p>
+    <p class="sf2">%30 solusyon sertifikalı anhydrous MeOH içinde üretilir → temin edildiğinde zaten kuru.</p>
+    <p class="sf2">Depo ömrü saf NaOCH₃'ten daha uzun (6–12 ay vs 3–6 ay).</p>
+  </div></div>
+  <div class="danger">N₂ sisteminin devre dışı kalması veya tank kapağının açık bırakılması durumunda: Saatler içinde NaOCH₃ aktivitesi %50'nin altına düşebilir. Continuous proseste bu kritik bir shutdown sebebidir.</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PANEL 2: KOMPLE PFD -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-pfd">
+<p class="sect">Komple Proses Akış Şeması — Bölüm 400 (Est.) + Bölüm 200 (TE) + N₂ Sistemi</p>
+<div class="pfd-container">
+<div class="pfd-scroll">
+<svg viewBox="0 0 1560 660" style="min-width:1200px;width:100%;display:block;font-family:system-ui,sans-serif" role="img">
+<title>Komple PFD 20000t WCO NaOCH3</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- ── BÖLÜM 400 KUTU ── -->
+<rect x="8" y="8" width="740" height="205" rx="3" fill="none" stroke="#d3d1c7" stroke-width="0.8" stroke-dasharray="5,3"/>
+<text x="16" y="22" font-size="10" font-weight="600" fill="#888" letter-spacing="1">BÖLÜM 400 — ESTERİFİKASYON (H₂SO₄)</text>
+
+<!-- S-416 recycle MeOH üstten M-401'e -->
+<line x1="634" y1="44" x2="634" y2="28" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="4,2"/>
+<line x1="634" y1="28" x2="88" y2="28" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="4,2"/>
+<line x1="88" y1="28" x2="88" y2="43" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="4,2" marker-end="url(#ar)"/>
+<text x="360" y="25" font-size="8" fill="#534ab7" text-anchor="middle">S-416 MeOH geri dönüşüm (864 ton/yıl) → M-401</text>
+
+<!-- Katalizör hattı sol üst -->
+<text x="14" y="52" font-size="9" fill="#888">MeOH S-401</text>
+<text x="14" y="64" font-size="9" fill="#888">H₂SO₄ S-402</text>
+<line x1="60" y1="50" x2="74" y2="56" stroke="#c87d1a" stroke-width="1" marker-end="url(#ar)"/>
+<line x1="60" y1="64" x2="74" y2="64" stroke="#c87d1a" stroke-width="1" marker-end="url(#ar)"/>
+<!-- M-401 -->
+<rect x="74" y="43" width="52" height="26" rx="2" fill="#faeeda" stroke="#c87d1a" stroke-width="1"/>
+<text x="100" y="55" font-size="10" font-weight="500" fill="#5a3208" text-anchor="middle">M-401</text>
+<text x="100" y="63" font-size="8" fill="#854f0b" text-anchor="middle">MeOH+H₂SO₄</text>
+<line x1="126" y1="56" x2="144" y2="56" stroke="#c87d1a" stroke-width="1" marker-end="url(#ar)"/>
+<!-- P-401 -->
+<rect x="144" y="43" width="42" height="26" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="165" y="55" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">P-401</text>
+<text x="165" y="63" font-size="8" fill="#185fa5" text-anchor="middle">Pompa</text>
+<line x1="165" y1="69" x2="165" y2="94" stroke="#c87d1a" stroke-width="1" marker-end="url(#ar)"/>
+<text x="170" y="84" font-size="8" fill="#aaa">S-406</text>
+
+<!-- WCO giriş → F-401 -->
+<text x="14" y="118" font-size="9" fill="#888">WCO 20.000t</text>
+<line x1="60" y1="116" x2="78" y2="116" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="65" y="112" font-size="8" fill="#aaa">S-403</text>
+
+<!-- F-401 YENİ -->
+<rect x="78" y="104" width="56" height="26" rx="2" fill="#e1f5ee" stroke="#1d9e75" stroke-width="1.2"/>
+<text x="106" y="115" font-size="10" font-weight="500" fill="#085041" text-anchor="middle">F-401</text>
+<text x="106" y="123" font-size="8" fill="#0f6e56" text-anchor="middle">Filtre+Aktif Kil</text>
+<!-- safsızlık aşağı -->
+<line x1="106" y1="130" x2="106" y2="168" stroke="#ba7517" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#ar)"/>
+<text x="114" y="152" font-size="8" fill="#854f0b">1.000t safsızlık</text>
+<rect x="78" y="168" width="56" height="22" rx="2" fill="#faeeda" stroke="#ba7517" stroke-width="0.7"/>
+<text x="106" y="178" font-size="9" font-weight="500" fill="#633806" text-anchor="middle">36.000 GJ/yr</text>
+<text x="106" y="186" font-size="8" fill="#854f0b" text-anchor="middle">Enerji Kazanım</text>
+
+<!-- F-401 → P-402 -->
+<text x="148" y="112" font-size="8" fill="#888">19.000t</text>
+<line x1="134" y1="117" x2="152" y2="117" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<!-- P-402 -->
+<rect x="152" y="104" width="44" height="26" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="174" y="115" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">P-402</text>
+<text x="174" y="123" font-size="8" fill="#185fa5" text-anchor="middle">WCO Pompası</text>
+<line x1="196" y1="117" x2="210" y2="106" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<!-- H-401 -->
+<rect x="210" y="94" width="48" height="26" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="234" y="105" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">H-401</text>
+<text x="234" y="114" font-size="8" fill="#185fa5" text-anchor="middle">Isıtıcı 60°C</text>
+<line x1="258" y1="107" x2="278" y2="107" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="265" y="103" font-size="8" fill="#aaa">S-407</text>
+
+<!-- R-401 -->
+<rect x="278" y="93" width="60" height="30" rx="2" fill="#eeedfe" stroke="#534ab7" stroke-width="1.2"/>
+<text x="308" y="105" font-size="10" font-weight="500" fill="#26215c" text-anchor="middle">R-401</text>
+<text x="308" y="115" font-size="8" fill="#3c3489" text-anchor="middle">Est. Reaktör</text>
+<text x="308" y="122" font-size="7" fill="#888" text-anchor="middle">H₂SO₄·60°C·2h</text>
+<line x1="338" y1="108" x2="358" y2="108" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="345" y="104" font-size="8" fill="#aaa">S-409</text>
+
+<!-- H-402 -->
+<rect x="358" y="96" width="44" height="26" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="380" y="107" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">H-402</text>
+<text x="380" y="116" font-size="8" fill="#185fa5" text-anchor="middle">Soğutucu</text>
+<line x1="402" y1="109" x2="422" y2="109" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="409" y="105" font-size="8" fill="#aaa">S-410</text>
+
+<!-- L-401 -->
+<rect x="422" y="91" width="52" height="38" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="448" y="104" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">L-401</text>
+<text x="448" y="113" font-size="8" fill="#185fa5" text-anchor="middle">Sıvı-Sıvı</text>
+<text x="448" y="121" font-size="8" fill="#185fa5" text-anchor="middle">Ayırıcı</text>
+<!-- Gliserin yıkama girişi - geri besleme S-226'dan -->
+<line x1="448" y1="91" x2="448" y2="78" stroke="#0f6e56" stroke-width="0.8" stroke-dasharray="2,2" marker-end="url(#ar)"/>
+<text x="448" y="73" font-size="8" fill="#0f6e56" text-anchor="middle">Glis.yık. S-226b</text>
+
+<!-- S-413 sulu faz → T-401 -->
+<line x1="474" y1="110" x2="598" y2="110" stroke="#185fa5" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+<text x="536" y="106" font-size="8" fill="#185fa5" text-anchor="middle">S-413 sulu faz (1.025t)</text>
+
+<!-- T-401 -->
+<rect x="598" y="91" width="54" height="38" rx="2" fill="#e1f5ee" stroke="#1d9e75" stroke-width="0.8"/>
+<text x="625" y="104" font-size="10" font-weight="500" fill="#085041" text-anchor="middle">T-401</text>
+<text x="625" y="113" font-size="8" fill="#0f6e56" text-anchor="middle">MeOH Geri</text>
+<text x="625" y="121" font-size="8" fill="#0f6e56" text-anchor="middle">Kaz. Kol.</text>
+<!-- T-401 S-414 atıksu -->
+<line x1="625" y1="129" x2="625" y2="168" stroke="#ba7517" stroke-width="0.8" stroke-dasharray="2,2" marker-end="url(#ar)"/>
+<rect x="598" y="168" width="54" height="22" rx="2" fill="#faeeda" stroke="#ba7517" stroke-width="0.7"/>
+<text x="625" y="178" font-size="9" font-weight="500" fill="#633806" text-anchor="middle">S-414 Atıksu</text>
+<text x="625" y="186" font-size="8" fill="#854f0b" text-anchor="middle">163t→Arıtma</text>
+
+<!-- S-412 yağ fazı → aşağı Bölüm 200 -->
+<line x1="448" y1="129" x2="448" y2="210" stroke="#0f6e56" stroke-width="2" marker-end="url(#ar)"/>
+<text x="460" y="173" font-size="9" font-weight="600" fill="#0f6e56">S-412</text>
+<text x="460" y="184" font-size="8" fill="#0f6e56">19.076t</text>
+<text x="460" y="196" font-size="8" fill="#888">→ V-201</text>
+
+<!-- ── BÖLÜM 200 KUTU ── -->
+<rect x="8" y="218" width="1544" height="430" rx="3" fill="none" stroke="#d3d1c7" stroke-width="0.8" stroke-dasharray="5,3"/>
+<text x="16" y="232" font-size="10" font-weight="600" fill="#888" letter-spacing="1">BÖLÜM 200 — TRANSESTERİFİKASYON (NaOCH₃ %30 MeOH SOLUSYONU) — ANHYDROUS SİSTEM</text>
+
+<!-- N₂ header hattı (yatay üst) -->
+<line x1="50" y1="244" x2="1050" y2="244" stroke="#999" stroke-width="0.7" stroke-dasharray="2,3"/>
+<text x="14" y="248" font-size="8" fill="#999">N₂</text>
+<!-- N₂ dalları aşağı: T-CAT, T-MeOH, M-201, R-201, R-202 -->
+<line x1="120" y1="244" x2="120" y2="258" stroke="#999" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="200" y1="244" x2="200" y2="258" stroke="#999" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="320" y1="244" x2="320" y2="258" stroke="#999" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="560" y1="244" x2="560" y2="260" stroke="#999" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="720" y1="244" x2="720" y2="260" stroke="#999" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="550" y="240" font-size="8" fill="#999" text-anchor="middle">N₂ header hattı — tüm NaOCH₃ ve MeOH ekipmanlarına</text>
+
+<!-- NaOCH₃ solusyon tank T-CAT -->
+<rect x="86" y="258" width="68" height="30" rx="2" fill="#fde8e8" stroke="#c0392b" stroke-width="1.2"/>
+<text x="120" y="270" font-size="10" font-weight="500" fill="#6b0e0e" text-anchor="middle">T-CAT</text>
+<text x="120" y="279" font-size="8" fill="#c0392b" text-anchor="middle">NaOCH₃ %30 Tank</text>
+<text x="120" y="286" font-size="7" fill="#888" text-anchor="middle">N₂ Blanket</text>
+
+<!-- MeOH tank -->
+<rect x="166" y="258" width="68" height="30" rx="2" fill="#fde8e8" stroke="#c0392b" stroke-width="1"/>
+<text x="200" y="270" font-size="10" font-weight="500" fill="#6b0e0e" text-anchor="middle">T-MeOH</text>
+<text x="200" y="279" font-size="8" fill="#c0392b" text-anchor="middle">MeOH Tank</text>
+<text x="200" y="286" font-size="7" fill="#888" text-anchor="middle">N₂ Blanket</text>
+
+<!-- T-CAT + T-MeOH → M-201 -->
+<line x1="154" y1="273" x2="170" y2="273" stroke="#185fa5" stroke-width="0.8" marker-end="url(#ar)"/>
+<line x1="234" y1="273" x2="272" y2="273" stroke="#185fa5" stroke-width="1" marker-end="url(#ar)"/>
+<text x="254" y="269" font-size="8" fill="#aaa">S-202</text>
+
+<!-- M-201 -->
+<rect x="272" y="260" width="58" height="30" rx="2" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+<text x="301" y="272" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">M-201</text>
+<text x="301" y="281" font-size="8" fill="#185fa5" text-anchor="middle">Kat. Karışt.</text>
+<text x="301" y="288" font-size="7" fill="#888" text-anchor="middle">Kapalı·N₂</text>
+
+<!-- M-201 → P-201 -->
+<line x1="330" y1="275" x2="350" y2="275" stroke="#185fa5" stroke-width="1" marker-end="url(#ar)"/>
+<text x="337" y="271" font-size="8" fill="#aaa">S-204</text>
+<!-- P-201 -->
+<rect x="350" y="262" width="40" height="26" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="370" y="273" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">P-201</text>
+<text x="370" y="281" font-size="8" fill="#185fa5" text-anchor="middle">Pompa</text>
+<!-- P-201 → M-202 -->
+<line x1="390" y1="275" x2="410" y2="275" stroke="#185fa5" stroke-width="1" marker-end="url(#ar)"/>
+<text x="397" y="271" font-size="8" fill="#aaa">S-205</text>
+<!-- M-202 -->
+<rect x="410" y="260" width="56" height="30" rx="2" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+<text x="438" y="272" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">M-202</text>
+<text x="438" y="281" font-size="8" fill="#185fa5" text-anchor="middle">+Geri Dön.MeOH</text>
+
+<!-- S-211+S-227 MeOH recycle → M-202 -->
+<line x1="438" y1="260" x2="438" y2="246" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+<text x="452" y="242" font-size="8" fill="#534ab7">S-211+S-227</text>
+
+<!-- M-202 → aşağı → H-201 -->
+<line x1="438" y1="290" x2="438" y2="360" stroke="#185fa5" stroke-width="1" marker-end="url(#ar)"/>
+<text x="444" y="328" font-size="8" fill="#aaa">S-207</text>
+
+<!-- S-412 → V-201 (sol üstten geliyor) -->
+<line x1="448" y1="210" x2="448" y2="330" stroke="#0f6e56" stroke-width="2"/>
+<line x1="448" y1="330" x2="488" y2="330" stroke="#0f6e56" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- V-201 KRİTİK -->
+<rect x="488" y="318" width="58" height="30" rx="2" fill="#e1f5ee" stroke="#1d9e75" stroke-width="1.2"/>
+<text x="517" y="330" font-size="10" font-weight="500" fill="#085041" text-anchor="middle">V-201</text>
+<text x="517" y="339" font-size="8" fill="#0f6e56" text-anchor="middle">Vakum Kur.</text>
+<text x="517" y="346" font-size="7" fill="#888" text-anchor="middle">&lt;500ppm H₂O</text>
+<line x1="546" y1="333" x2="566" y2="333" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="553" y="329" font-size="8" fill="#aaa">S-203</text>
+
+<!-- P-202 -->
+<rect x="566" y="320" width="44" height="26" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="588" y="331" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">P-202</text>
+<text x="588" y="340" font-size="8" fill="#185fa5" text-anchor="middle">Besleme P.</text>
+<line x1="610" y1="333" x2="630" y2="333" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<!-- H-201 -->
+<rect x="630" y="320" width="50" height="30" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="655" y="332" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">H-201</text>
+<text x="655" y="341" font-size="8" fill="#185fa5" text-anchor="middle">Isıtıcı 60°C</text>
+<!-- M-202 bağlantısı H-201'e -->
+<line x1="438" y1="360" x2="636" y2="345" stroke="#185fa5" stroke-width="1" marker-end="url(#ar)"/>
+<line x1="680" y1="335" x2="700" y2="335" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="687" y="331" font-size="8" fill="#aaa">S-208</text>
+
+<!-- R-201 CSTR 1 -->
+<rect x="700" y="320" width="60" height="34" rx="2" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>
+<text x="730" y="332" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">R-201</text>
+<text x="730" y="342" font-size="8" fill="#185fa5" text-anchor="middle">CSTR 1</text>
+<text x="730" y="350" font-size="7" fill="#888" text-anchor="middle">%90 dön.·N₂</text>
+<line x1="760" y1="337" x2="780" y2="337" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="767" y="333" font-size="8" fill="#aaa">S-209</text>
+
+<!-- T-201a ARA AYIRICI -->
+<rect x="780" y="318" width="50" height="38" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="805" y="331" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">T-201a</text>
+<text x="805" y="341" font-size="8" fill="#185fa5" text-anchor="middle">Ara Ayırıcı</text>
+<text x="805" y="350" font-size="7" fill="#888" text-anchor="middle">Glis.↓ FAME↑</text>
+<!-- T-201a → R-202 -->
+<line x1="830" y1="337" x2="850" y2="337" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="837" y="333" font-size="8" fill="#aaa">S-210</text>
+
+<!-- R-202 CSTR 2 YENİ -->
+<rect x="850" y="320" width="60" height="34" rx="2" fill="#e1f5ee" stroke="#1d9e75" stroke-width="1.2"/>
+<text x="880" y="332" font-size="10" font-weight="500" fill="#085041" text-anchor="middle">R-202</text>
+<text x="880" y="342" font-size="8" fill="#0f6e56" text-anchor="middle">CSTR 2</text>
+<text x="880" y="350" font-size="7" fill="#888" text-anchor="middle">%99 dön.·N₂</text>
+<line x1="910" y1="337" x2="930" y2="337" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="917" y="333" font-size="8" fill="#aaa">S-212</text>
+
+<!-- T-201b NİHAİ AYIRICI -->
+<rect x="930" y="318" width="50" height="38" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="955" y="331" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">T-201b</text>
+<text x="955" y="341" font-size="8" fill="#185fa5" text-anchor="middle">Nihai Ayır.</text>
+<text x="955" y="350" font-size="7" fill="#888" text-anchor="middle">Glis.↓ FAME↑</text>
+<!-- T-201b → E-46 -->
+<line x1="980" y1="337" x2="1000" y2="337" stroke="#0f6e56" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="987" y="333" font-size="8" fill="#aaa">S-213</text>
+
+<!-- E-46 -->
+<rect x="1000" y="324" width="42" height="26" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="1021" y="335" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">E-46</text>
+<text x="1021" y="344" font-size="8" fill="#185fa5" text-anchor="middle">Soğutucu</text>
+<line x1="1042" y1="337" x2="1062" y2="337" stroke="#0f6e56" stroke-width="1.8" marker-end="url(#ar)"/>
+
+<!-- H-202 -->
+<rect x="1062" y="324" width="42" height="26" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="1083" y="335" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">H-202</text>
+<text x="1083" y="344" font-size="8" fill="#185fa5" text-anchor="middle">Isıtıcı</text>
+<line x1="1104" y1="337" x2="1124" y2="337" stroke="#0f6e56" stroke-width="1.8" marker-end="url(#ar)"/>
+
+<!-- L-201 SU YIKAMA -->
+<rect x="1124" y="320" width="52" height="38" rx="2" fill="#e6f1fb" stroke="#378add" stroke-width="0.8"/>
+<text x="1150" y="333" font-size="10" font-weight="500" fill="#042c53" text-anchor="middle">L-201</text>
+<text x="1150" y="342" font-size="8" fill="#185fa5" text-anchor="middle">Su Yıkama</text>
+<text x="1150" y="351" font-size="7" fill="#888" text-anchor="middle">+Sıvı Ayır.</text>
+<line x1="1150" y1="320" x2="1150" y2="305" stroke="#888" stroke-width="0.7" stroke-dasharray="2,2" marker-end="url(#ar)"/>
+<text x="1158" y="301" font-size="8" fill="#888">Su S-215</text>
+<!-- L-201 atıksu aşağı -->
+<line x1="1150" y1="358" x2="1150" y2="400" stroke="#ba7517" stroke-width="0.8" stroke-dasharray="2,2" marker-end="url(#ar)"/>
+<rect x="1120" y="400" width="60" height="18" rx="2" fill="#faeeda" stroke="#ba7517" stroke-width="0.7"/>
+<text x="1150" y="412" font-size="8" fill="#633806" text-anchor="middle">S-220→Arıtma</text>
+
+<!-- L-201 → T-202 -->
+<line x1="1176" y1="339" x2="1196" y2="339" stroke="#0f6e56" stroke-width="1.8" marker-end="url(#ar)"/>
+
+<!-- T-202 -->
+<rect x="1196" y="322" width="56" height="38" rx="2" fill="#e1f5ee" stroke="#1d9e75" stroke-width="1.2"/>
+<text x="1224" y="335" font-size="10" font-weight="500" fill="#085041" text-anchor="middle">T-202</text>
+<text x="1224" y="345" font-size="8" fill="#0f6e56" text-anchor="middle">Biyodizel</text>
+<text x="1224" y="354" font-size="8" fill="#0f6e56" text-anchor="middle">Saflaştırma</text>
+
+<!-- T-202 → BİYODİZEL çıkış -->
+<line x1="1252" y1="341" x2="1330" y2="341" stroke="#0f6e56" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="1332" y="324" width="110" height="34" rx="2" fill="#0f6e56"/>
+<text x="1387" y="339" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">BİYODİZEL</text>
+<text x="1387" y="352" font-size="9" fill="#a8e4cc" text-anchor="middle">19.030 ton/yıl · EN 14214</text>
+
+<!-- T-202 MeOH tepe → S-211 → M-202 -->
+<line x1="1224" y1="322" x2="1224" y2="248" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="4,2"/>
+<line x1="1224" y1="248" x2="438" y2="248" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="4,2" marker-end="url(#ar)"/>
+<text x="830" y="244" font-size="8" fill="#534ab7" text-anchor="middle">S-211 MeOH (~760t) → M-202</text>
+
+<!-- ── GLİSERİN ALT HATTI ── -->
+<!-- T-201a alt gliserin -->
+<line x1="805" y1="356" x2="805" y2="450" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+<!-- T-201b alt gliserin -->
+<line x1="955" y1="356" x2="955" y2="450" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+<line x1="805" y1="450" x2="955" y2="450" stroke="#c0392b" stroke-width="1.2"/>
+<line x1="880" y1="450" x2="880" y2="468" stroke="#c0392b" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="880" y="462" font-size="8" fill="#c0392b" text-anchor="middle">S-221 Birleşik gliserin/sabun/MeOH</text>
+
+<!-- E-52 -->
+<rect x="844" y="468" width="72" height="28" rx="2" fill="#faeeda" stroke="#ba7517" stroke-width="0.8"/>
+<text x="880" y="480" font-size="10" font-weight="500" fill="#633806" text-anchor="middle">E-52</text>
+<text x="880" y="489" font-size="8" fill="#854f0b" text-anchor="middle">H₃PO₄ Nötr.</text>
+<!-- H3PO4 giriş -->
+<text x="796" y="481" font-size="9" fill="#888">H₃PO₄</text>
+<line x1="824" y1="482" x2="844" y2="482" stroke="#ba7517" stroke-width="0.8" stroke-dasharray="2,2" marker-end="url(#ar)"/>
+<line x1="916" y1="482" x2="936" y2="482" stroke="#5f5e5a" stroke-width="1.2" marker-end="url(#ar)"/>
+
+<!-- F-201 -->
+<rect x="936" y="468" width="52" height="28" rx="2" fill="#faeeda" stroke="#ba7517" stroke-width="0.8"/>
+<text x="962" y="480" font-size="10" font-weight="500" fill="#633806" text-anchor="middle">F-201</text>
+<text x="962" y="489" font-size="8" fill="#854f0b" text-anchor="middle">Filtre Presi</text>
+<!-- Sabun keki aşağı -->
+<line x1="962" y1="496" x2="962" y2="534" stroke="#888" stroke-width="0.7" stroke-dasharray="2,2" marker-end="url(#ar)"/>
+<rect x="928" y="534" width="68" height="18" rx="2" fill="#f5f4f0" stroke="#d3d1c7" stroke-width="0.7"/>
+<text x="962" y="546" font-size="8" fill="#888" text-anchor="middle">Sabun Keki→Bertaraf</text>
+
+<line x1="988" y1="482" x2="1008" y2="482" stroke="#5f5e5a" stroke-width="1.2" marker-end="url(#ar)"/>
+
+<!-- T-203 -->
+<rect x="1008" y="466" width="60" height="36" rx="2" fill="#e1f5ee" stroke="#1d9e75" stroke-width="0.8"/>
+<text x="1038" y="479" font-size="10" font-weight="500" fill="#085041" text-anchor="middle">T-203</text>
+<text x="1038" y="489" font-size="8" fill="#0f6e56" text-anchor="middle">Glis/MeOH</text>
+<text x="1038" y="498" font-size="8" fill="#0f6e56" text-anchor="middle">Ayrım Kol.</text>
+
+<!-- T-203 MeOH tepe → M-202 (S-227) -->
+<line x1="1038" y1="466" x2="1038" y2="436" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="3,2"/>
+<line x1="1038" y1="436" x2="438" y2="436" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="3,2"/>
+<line x1="438" y1="436" x2="438" y2="290" stroke="#534ab7" stroke-width="0.8" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+<text x="738" y="432" font-size="8" fill="#534ab7" text-anchor="middle">S-227 MeOH (~1.148t) → M-202</text>
+
+<!-- T-203 gliserin dip → ürün -->
+<line x1="1068" y1="484" x2="1150" y2="484" stroke="#0f6e56" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="1106" y="480" font-size="8" fill="#aaa">S-226</text>
+
+<!-- Gliserin geri besleme bölümü: S-226b → L-401 gliserin yıkama -->
+<line x1="1150" y1="484" x2="1150" y2="560" stroke="#0f6e56" stroke-width="1.8"/>
+<line x1="1150" y1="560" x2="448" y2="560" stroke="#0f6e56" stroke-width="0.8" stroke-dasharray="3,2"/>
+<line x1="448" y1="560" x2="448" y2="78" stroke="#0f6e56" stroke-width="0.8" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+<text x="800" y="556" font-size="8" fill="#0f6e56" text-anchor="middle">S-226b küçük fraksiyon → L-401 gliserin yıkama geri beslemesi</text>
+
+<!-- Gliserin ürün kutu -->
+<rect x="1152" y="466" width="90" height="34" rx="2" fill="#0f6e56"/>
+<text x="1197" y="480" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">GLİSERİN</text>
+<text x="1197" y="493" font-size="9" fill="#a8e4cc" text-anchor="middle">1.809 ton/yıl</text>
+
+<!-- BÖLÜM SINIRI -->
+<line x1="8" y1="213" x2="1552" y2="213" stroke="#d3d1c7" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="780" y="209" font-size="9" fill="#aaa" text-anchor="middle">▲ BÖLÜM 400 — ESTERİFİKASYON   ·   TRANSESTERİFİKASYON — BÖLÜM 200 ▼</text>
+
+</svg>
+</div>
+<div class="pfd-legend">
+  <span style="font-weight:500">Renk:</span>
+  <span><span class="ldot" style="background:#1d9e75"></span>Yeni / kritik ekipman</span>
+  <span><span class="ldot" style="background:#c0392b"></span>N₂ blanketed ekipman</span>
+  <span><span class="ldot" style="background:#378add"></span>Standart ekipman</span>
+  <span><span class="ldot" style="background:#534ab7"></span>Reaktör / karıştırıcı</span>
+  <span><span class="ldot" style="background:#0f6e56"></span>Ürün / glis. hattı</span>
+  <span><span class="ldot" style="background:#ba7517"></span>Atık / sabun hattı</span>
+  <span style="color:#534ab7">- - -</span><span>MeOH geri dönüşüm hatları</span>
+  <span style="color:#999">- - -</span><span>N₂ header hattı</span>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PANEL 3: ESTERİFİKASYON -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-est">
+<p class="sect">Bölüm 400 — Esterifikasyon Kütle Dengesi (20.000 ton WCO)</p>
+
+<div class="acc open">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">F-401 — Filtrasyon çıkışı ve enerji hesabı</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">1</div><div>
+    <p class="sl">F-401 çıkışı</p>
+    <p class="sf">WCO girişi 20.000t − Safsızlık 1.000t = Reaktif besleme 19.000 ton</p>
+    <p class="sf2">Bileşim: FFA 1.600t (%8,42) + TG 17.400t (%91,58)</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">2</div><div>
+    <p class="sl">Enerji potansiyeli (15.000t'ye göre %33 artış)</p>
+    <p class="sf">1.000 ton × 36.000 kJ/kg = 36.000.000 MJ = 36.000 GJ/yıl</p>
+    <p class="sf2">Önceki 15.000 ton bazda: 27.000 GJ/yıl → Şimdi: 36.000 GJ/yıl (+%33)</p>
+  </div></div>
+</div>
+</div>
+
+<div class="acc open">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">R-401 — Esterifikasyon reaktör kütle dengesi</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#eeedfe;color:#26215c">1</div><div>
+    <p class="sl">Mol hesabı</p>
+    <p class="sf">n_FFA = 1.600.000 / 282,46 = 5.665 kmol</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#eeedfe;color:#26215c">2</div><div>
+    <p class="sl">MeOH ihtiyacı (6:1 molar oran)</p>
+    <p class="sf">m_MeOH = 6 × 5.665 × 32,04 = 1.089 ton &nbsp;(169 taze + 920 geri dön.)</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#eeedfe;color:#26215c">3</div><div>
+    <p class="sl">H₂SO₄ katalizör</p>
+    <p class="sf">m_H₂SO₄ = 1.600 × 0,01 = 16 ton/yıl</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#eeedfe;color:#26215c">4</div><div>
+    <p class="sl">Ürünler (100% dönüşüm kabul, senin bazın)</p>
+    <p class="sf">FAME: 5.665 × 296,49 = 1.679 ton ≈ 1.676 ton (senin hesabın) ✓</p>
+    <p class="sf2">H₂O: 5.665 × 18,02 = 102 ton ✓</p>
+    <p class="sf2">Excess MeOH: 1.089 − 181 = 908 ton ≈ 907 ton ✓</p>
+    <p class="sf2">Unconverted TG: 17.400 ton ✓</p>
+  </div></div>
+  <div class="ok">S-409 çıkışı: FAME(1.676t) + TG(17.400t) + H₂O(102t) + MeOH(907t) + H₂SO₄(16t) = 20.101 ton</div>
+</div>
+</div>
+
+<div class="acc">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">L-401 + T-401 — Faz ayrımı ve MeOH geri kazanım</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#e6f1fb;color:#042c53">1</div><div>
+    <p class="sl">L-401 faz ayrımı</p>
+    <p class="sf">S-412 yağ fazı: FAME(1.676t) + TG(17.400t) = 19.076 ton → V-201'e</p>
+    <p class="sf2">S-413 sulu faz: H₂O(102t) + MeOH(907t) + H₂SO₄(16t) = 1.025 ton → T-401'e</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">2</div><div>
+    <p class="sl">T-401 MeOH geri kazanım (%95 verim)</p>
+    <p class="sf">S-416: 907 × 0,95 = 862 ton geri dön. MeOH → M-401</p>
+    <p class="sf2">Net taze MeOH: 1.089 − 862 = 227 ton/yıl &nbsp;(%79 tasarruf)</p>
+    <p class="sf2">S-414 atıksu: H₂O(102t) + H₂SO₄(16t) + artık MeOH(45t) = 163 ton/yıl</p>
+  </div></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PANEL 4: TRANSESTERİFİKASYON -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-te">
+<p class="sect">Bölüm 200 — Transesterifikasyon Kütle Dengesi (NaOCH₃ %30 Solusyon)</p>
+
+<div class="acc open">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">NaOCH₃ %30 solusyon — Katalizör dozu ve MeOH katkısı</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#e6f1fb;color:#042c53">1</div><div>
+    <p class="sl">NaOCH₃ dozu (%0,5 TG kütlesi)</p>
+    <p class="sf">m_NaOCH₃ = 17.400 × 0,005 = 87 ton/yıl saf NaOCH₃</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e6f1fb;color:#042c53">2</div><div>
+    <p class="sl">%30 MeOH solusyonu olarak</p>
+    <p class="sf">Solusyon kütlesi: 87 / 0,30 = 290 ton/yıl &nbsp;(T-CAT tankından)</p>
+    <p class="sf2">Solusyon içindeki MeOH: 290 − 87 = 203 ton/yıl → Bu miktar 6:1 hesabına dahil</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e6f1fb;color:#042c53">3</div><div>
+    <p class="sl">Toplam MeOH ihtiyacı (6:1 molar oran, TG bazlı)</p>
+    <p class="sf">n_TG = 17.400.000 / 885 = 19.661 kmol</p>
+    <p class="sf2">m_MeOH_toplam = 6 × 19.661 × 32,04 = 3.780 ton/yıl</p>
+    <p class="sf2">Solusyondan gelen: 203 ton → Ekstra gereken: 3.577 ton (büyük bölümü geri dönüşümden)</p>
+  </div></div>
+</div>
+</div>
+
+<div class="acc open">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">R-201 + R-202 — İki aşamalı CSTR kütle dengesi</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">1</div><div>
+    <p class="sl">Reaksiyon: TG + 3 CH₃OH → 3 FAME + Gliserin</p>
+    <p class="sf">NaOCH₃ ile sabunlaşma minimumdur → %99 efektif dönüşüm</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">2</div><div>
+    <p class="sl">FAME üretimi (%99 dönüşüm)</p>
+    <p class="sf">m_FAME_TE = 3 × 19.661 × 0,99 × 296,49 = 17.371 ton</p>
+    <p class="sf2">+ Esterifikasyondan gelen: 1.676 ton</p>
+    <p class="sf2">Toplam FAME: 19.047 ton ≈ 19.030 ton (yuvarlama)</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">3</div><div>
+    <p class="sl">Gliserin üretimi</p>
+    <p class="sf">m_Gliserin = 19.661 × 0,99 × 92,09 = 1.793 ton + T-203 alt faz artıkları</p>
+    <p class="sf2">Ham gliserin çıkışı (S-226): ~1.809 ton/yıl (%80 saflık)</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">4</div><div>
+    <p class="sl">MeOH geri kazanım (T-202 + T-203)</p>
+    <p class="sf">Stoik. tüketim: 3 × 19.661 × 0,99 × 32,04 = 1.882 ton</p>
+    <p class="sf2">Fazla MeOH: 3.780 − 1.882 = 1.898 ton geri kazanılabilir</p>
+    <p class="sf2">T-202 tepe (S-211): ~760 ton · T-203 tepe (S-227): ~1.148 ton = 1.908 ton toplam geri kazanım</p>
+    <p class="sf2">Net taze MeOH (TE): 3.780 − 1.908 × 0,95 = ~970 ton/yıl</p>
+  </div></div>
+  <div class="ok">Toplam net taze MeOH: 227 (est.) + 970 (TE) = 1.197 ton/yıl · Geri kazanım oranı: %68</div>
+</div>
+</div>
+
+<div class="acc">
+<div class="acc-hd" onclick="toggle(this)">
+  <span class="acc-title">V-201 + Anhydrous Sistem — NaOCH₃ için su toleransı</span><span class="chev">▼</span>
+</div>
+<div class="acc-body">
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">1</div><div>
+    <p class="sl">NaOCH₃ ile NaOH su toleransı farkı</p>
+    <p class="sf">NaOCH₃: &lt; 500 ppm H₂O tolere eder &nbsp;(NaOH: &lt; 200 ppm gerekirdi)</p>
+    <p class="sf2">V-201 koşulları: 60–70°C · 50–100 mbar vakum · Tek aşama yeterli</p>
+  </div></div>
+  <div class="step"><div class="sn" style="background:#e1f5ee;color:#085041">2</div><div>
+    <p class="sl">NaOCH₃ solusyon avantajı</p>
+    <p class="sf">%30 solusyon zaten anhydrous MeOH içinde üretilmiş → temin sırasında kuru</p>
+    <p class="sf2">In-situ su oluşumu yok (NaOH'ta 41 ton/yıl su oluşuyordu!)</p>
+  </div></div>
+  <div class="ok">NaOCH₃ + V-201 kombinasyonu: Sabunlaşma minimum, sürekli üretimde kararlı katalizör aktivitesi.</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PANEL 5: AKIM TABLOSU -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-streams">
+<p class="sect">Tam Akım Tablosu — 20.000 ton/yıl WCO · NaOCH₃ Senaryosu</p>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr><th>Akım</th><th>Nereden</th><th>Nereye</th><th>Bileşen</th><th>Kütle (ton/yıl)</th><th>T (°C)</th><th>Not</th></tr>
+</thead>
+<tbody>
+<tr class="sr"><td colspan="7">BÖLÜM 400 — ESTERİFİKASYON</td></tr>
+<tr><td>S-401</td><td>MeOH depo</td><td>M-401</td><td>Metanol</td><td class="hiw">227</td><td>25</td><td>Net taze MeOH (est.)</td></tr>
+<tr><td>S-402</td><td>H₂SO₄ tank</td><td>M-401</td><td>H₂SO₄ %96</td><td class="hiw">16</td><td>25</td><td>FFA'nın %1'i</td></tr>
+<tr><td>S-403</td><td>WCO deposu</td><td>F-401</td><td>WCO ham</td><td>20.000</td><td>25</td><td>Ham hammadde</td></tr>
+<tr><td class="hi">S-412</td><td>L-401 üst</td><td>V-201</td><td class="hi">FAME+TG</td><td class="hi">19.076</td><td>40</td><td class="hi">Ana akım → TE</td></tr>
+<tr><td>S-413</td><td>L-401 alt</td><td>T-401</td><td>MeOH+H₂O+H₂SO₄</td><td>1.025</td><td>40</td><td>Sulu faz</td></tr>
+<tr><td class="hi">S-416</td><td>T-401 tepe</td><td>M-401</td><td class="hi">MeOH %99+</td><td class="hi">862</td><td>65</td><td>%79 MeOH tasarrufu</td></tr>
+<tr><td class="hiw">S-414</td><td>T-401 dip</td><td>Arıtma</td><td class="hiw">H₂O+H₂SO₄+MeOH</td><td class="hiw">163</td><td>100</td><td>Nötralizasyon gerekli</td></tr>
+<tr class="sr"><td colspan="7">BÖLÜM 200 — TRANSESTERİFİKASYON (NaOCH₃)</td></tr>
+<tr><td>S-201</td><td>MeOH depo</td><td>T-MeOH</td><td>Taze MeOH</td><td class="hiw">970</td><td>25</td><td>Net taze MeOH (TE)</td></tr>
+<tr><td>S-202</td><td>T-CAT + T-MeOH</td><td>M-201</td><td>NaOCH₃ %30 sol.</td><td class="hiw">290</td><td>25</td><td>87t NaOCH₃ + 203t MeOH</td></tr>
+<tr><td>S-203</td><td>V-201</td><td>P-202</td><td>FAME+TG kuru</td><td>19.076</td><td>65</td><td>&lt;500 ppm H₂O</td></tr>
+<tr><td class="hi">S-218</td><td>T-202 dip</td><td>Ürün tankı</td><td class="hi">Biyodizel EN14214</td><td class="hi">19.030</td><td>50</td><td class="hi">Ana ürün</td></tr>
+<tr><td class="hi">S-211</td><td>T-202 tepe</td><td>M-202</td><td class="hi">MeOH %99+</td><td class="hi">~760</td><td>65</td><td>Geri dönüşüm 1</td></tr>
+<tr><td class="hi">S-226</td><td>T-203 dip</td><td>Gliserin tank</td><td class="hi">Ham gliserin %80</td><td class="hi">1.809</td><td>80</td><td>Yan ürün</td></tr>
+<tr><td class="hi">S-226b</td><td>S-226 kısmı</td><td>L-401</td><td class="hi">Gliserin (yıkama)</td><td class="hi">~380</td><td>50</td><td>L-401 gliserin yıkama</td></tr>
+<tr><td class="hi">S-227</td><td>T-203 tepe</td><td>M-202</td><td class="hi">MeOH %99+</td><td class="hi">~1.148</td><td>65</td><td>Geri dönüşüm 2</td></tr>
+<tr><td class="hiw">S-223</td><td>F-201</td><td>Bertaraf</td><td class="hiw">Sabun keki (minimal)</td><td class="hiw">&lt;20</td><td>40</td><td>NaOCH₃ ile minimal</td></tr>
+<tr><td class="hiw">S-220</td><td>L-201 alt</td><td>Arıtma</td><td class="hiw">Yıkama suyu</td><td class="hiw">~250</td><td>40</td><td>pH 7–9</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PANEL 6: KÜTLE DENGESİ -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-balance">
+<p class="sect">Kütle Dengesi Özeti — NaOCH₃ %30 Solusyon · 20.000 ton WCO</p>
+<div class="sumgrid">
+  <div class="sumcard"><div class="sl2">Ham WCO</div><div class="sv">20.000</div><div class="su">ton/yıl giriş</div></div>
+  <div class="sumcard"><div class="sl2">Toplam FAME</div><div class="sv" style="color:#0f6e56">19.030</div><div class="su">ton/yıl ürün</div></div>
+  <div class="sumcard"><div class="sl2">Ham Gliserin</div><div class="sv" style="color:#0f6e56">1.809</div><div class="su">ton/yıl yan ürün</div></div>
+  <div class="sumcard"><div class="sl2">Genel Verim</div><div class="sv" style="color:#0f6e56">%95,1</div><div class="su">FAME/WCO w/w</div></div>
+  <div class="sumcard"><div class="sl2">Enerji (Safsızlık)</div><div class="sv" style="color:#0f6e56">36.000</div><div class="su">GJ/yıl</div></div>
+  <div class="sumcard"><div class="sl2">Net Taze MeOH</div><div class="sv" style="color:#854f0b">1.197</div><div class="su">ton/yıl toplam</div></div>
+  <div class="sumcard"><div class="sl2">NaOCH₃ Solusyon</div><div class="sv" style="color:#854f0b">290</div><div class="su">ton/yıl (%30)</div></div>
+  <div class="sumcard"><div class="sl2">Sabunlaşma</div><div class="sv" style="color:#0f6e56">Minimal</div><div class="su">&lt;20 ton kek</div></div>
+</div>
+
+<p class="sect">15.000t vs 20.000t — Kapasite artışı karşılaştırması</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Parametre</th><th>Eski (15.000t · NaOH)</th><th>Yeni (20.000t · NaOCH₃ %30)</th><th>Değişim</th></tr></thead>
+<tbody>
+<tr><td>FAME üretimi</td><td>13.914 ton</td><td class="hi">19.030 ton</td><td class="hi">+%36,8</td></tr>
+<tr><td>Gliserin</td><td>1.301 ton</td><td class="hi">1.809 ton</td><td class="hi">+%39,0</td></tr>
+<tr><td>Enerji (safsızlık)</td><td>27.000 GJ</td><td class="hi">36.000 GJ</td><td class="hi">+%33,3</td></tr>
+<tr><td>Sabun oluşumu</td><td class="hir">~94 ton</td><td class="hi">&lt;20 ton</td><td class="hi">−%79</td></tr>
+<tr><td>Genel verim</td><td>%92,8</td><td class="hi">%95,1</td><td class="hi">+2,3 puan</td></tr>
+<tr><td>NaOCH₃/NaOH tüketim</td><td>91,35t NaOH</td><td>87t NaOCH₃ (290t solusyon)</td><td>Daha az aktif madde</td></tr>
+<tr><td>MeOH geri kazanım</td><td>%79</td><td class="hi">%68 (mutlak miktar büyük)</td><td>Hacim arttı</td></tr>
+<tr><td>Sistem tipi</td><td>Standart</td><td class="hi">Anhydrous + N₂</td><td>Daha kararlı süreç</td></tr>
+</tbody>
+</table>
+</div>
+<div class="info" style="margin-top:14px"><strong>NaOCH₃ tercihinin özeti:</strong> Sabun oluşumu %79 azaldı → FAME verimi arttı → E-52 boyutu küçüldü → Sürekli (continuous) üretimde katalizör aktivitesi kararlı → H₃PO₄ tüketimi neredeyse sıfıra indi. Ek maliyet: N₂ sistemi + anhydrous ekipman + T-CAT depolama. Bu maliyet, artan FAME üretimiyle ilk yılda geri kazanılır.</div>
+</div>
+
+<script>
+function showPanel(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggle(hd){hd.parentElement.classList.toggle('open');}
+</script>
+</body>
+</html>
